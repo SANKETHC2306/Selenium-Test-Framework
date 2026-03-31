@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration status="WARN">
+
+    <appenders>
+        
+        <!-- Console Appender -->
+        <console name="Console" target="SYSTEM_OUT">
+            <patternLayout 
+                pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %c{1} - %msg%n"/>
+        </console>
+
+        <!-- General File Appender -->
+        <file name="FileLogger" fileName="logs/app.log" append="true">
+            <filters>
+                <!-- Exclude ERROR and FATAL logs -->
+                <thresholdFilter level="error" onMatch="DENY" onMismatch="ACCEPT"/>
+            </filters>
+            <patternLayout 
+                pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %c{1} - %msg%n"/>
+        </file>
+
+        <!-- Error File Appender -->
+        <file name="ErrorFileLogger" fileName="logs/error.log" append="true">
+            <filters>
+                <!-- Include only ERROR and FATAL logs -->
+                <thresholdFilter level="error" onMatch="ACCEPT" onMismatch="DENY"/>
+            </filters>
+            <patternLayout 
+                pattern="%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %c{1} - %msg%n"/>
+        </file>
+
+    </appenders>
+
+    <loggers>
+
+        <!-- Logger for your project package -->
+        <logger name="com.orangehrm" level="trace" additivity="false">
+            <appenderRef ref="Console"/>
+            <appenderRef ref="FileLogger"/>
+            <appenderRef ref="ErrorFileLogger"/>
+        </logger>
+
+    </loggers>
+
+</configuration>
