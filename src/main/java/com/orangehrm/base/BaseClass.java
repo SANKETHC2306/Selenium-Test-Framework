@@ -8,6 +8,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -86,9 +88,9 @@ public class BaseClass {
 			
 			//Create ChromeOptions
 			ChromeOptions options = new ChromeOptions();
-			options.addArguments("--headless");  //Run chrome in headless mode
+			options.addArguments("--headless=new");  //Run chrome in headless mode
 			options.addArguments("--disable-gpu"); //Disable GPU for headless mode
-			//options.addArguments("--window-size=1920,1080"); // Set window size
+			options.addArguments("--window-size=1920,1080"); 
 			options.addArguments("--disable-notifications"); //Disable broswer notifications
 			options.addArguments("--no-sandbox"); //Required for some CI environments
 			options.addArguments("--disable-dev-shm-usage"); //Resolve issues in resources
