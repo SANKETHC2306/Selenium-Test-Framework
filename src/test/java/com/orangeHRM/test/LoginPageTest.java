@@ -33,7 +33,7 @@ public class LoginPageTest extends BaseClass {  //BaseClass because we can acces
 		ExtentManager.logStep("Validation Successful");
 		homePage.LogOut();
 		ExtentManager.logStep("Logged out Successfully");
-		staticWait(2);
+		staticWait(2); // Wait
 	}
 
 	@Test(dataProvider="InValidLoginData", dataProviderClass = DataProviders.class)
