@@ -32,7 +32,7 @@ public class ActionDriver {
 		logger.info("WebDriver instance is created");
 	}
 
-	// method to click an element
+	// method to click an element testing 
 	public void click(By by) {
 		String elementDescription = getElementDescription(by);
 		try {
